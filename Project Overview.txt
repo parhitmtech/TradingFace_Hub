@@ -1,0 +1,24 @@
+Project Overview:
+Create a Website inspired from HuggingFace that lets people explore different types of model architectures and 
+RL fine-tuning methods on Dynamic Time Series Environments.
+
+Workflow: Frontend -> Backend server -> SOL server
+Constraint: Need to figure out whether VPN on windows device is routed to dual boot linux on the same hardware. 
+
+Framework and Tools:
+Datasets - Polygon.io
+programming language: python -> pytorch / tensorflow lite
+Deployment - Docker, Kubernetes, SOL
+Loggings - Wandb, MLFlow
+Web scraping (LLM integration) - python -> Scrapy 
+Login system/account - on User Accounts
+
+Try to create reasoning and instruct versions of the model architectures
+
+Workflow Pointers:
+- multiple users on the system -> they will initiate training request from website -> backend server will process the 
+  request and will dockerize the combinations and scripts of every request.
+- After dockerizing, the backend server will then ssh/login into the Kubernetes server/cluster on SOL.
+- The kubernetes cluster will then handle/orchestrate the required computing resources for each docker container
+- Once a session of compute has been completed, the results will then be analyzed by an LLM and will be explained in 
+  layman's terms (web scraping)
